@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام اقتراحات الطلاب</title>
+
+<style>
+
+body{
+    font-family:Tahoma,sans-serif;
+    margin:0;
+    padding:0;
+    background:#f4fff4;
+}
+
+/* الهيدر */
+header{
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:25px;
+    position:relative;
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+header img{
+    position:absolute;
+    left:20px;
+    top:15px;
+    width:55px;
+}
+
+header h1{
+    margin:0;
+    font-size:30px;
+}
+
+/* الناف */
+nav{
+    display:flex;
+    justify-content:center;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+nav a{
+    text-decoration:none;
+    color:#2e7d32;
+    padding:15px 20px;
+    font-weight:bold;
+}
+
+/* الصفحات */
+section{display:none;}
+section.active{display:block;}
+
+/* الكونتينر */
+.container{
+    max-width:500px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+input,select,textarea,button{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+textarea{height:120px; resize:none;}
+
+button{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.success{
+    display:none;
+    text-align:center;
+    color:green;
+    font-weight:bold;
+}
+
+/* كروت الصفحة الرئيسية */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-top:25px;
+}
+
+.card{
+    background:#f1f8e9;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.card:hover{
+    background:#dcedc8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png">
+    <h1>نظام اقتراحات الطلاب</h1>
+</header>
+
+<nav>
+    <a href="#" onclick="showSection(event,'home')">الرئيسية</a>
+    <a href="#" onclick="showSection(event,'suggestion')">إرسال اقتراح</a>
+    <a href="#" onclick="showSection(event,'about')">عن النظام</a>
+</nav>
+
+<!-- ================= HOME (كما كانت قبل) ================= -->
+<section id="home" class="active">
+<div class="container">
+
+<h2 style="text-align:center;">مرحباً بكم 👋</h2>
+
+<p style="text-align:center;">
+يمكنك مشاركة اقتراحاتك وأفكارك لتطوير البيئة الجامعية بسهولة وسرعة.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>اقتراحات أكاديمية</h3>
+<p>تحسين الخطط الدراسية والمقررات.</p>
+</div>
+
+<div class="card">
+<h3>الخدمات الجامعية</h3>
+<p>تطوير الخدمات والمرافق داخل الجامعة.</p>
+</div>
+
+<div class="card">
+<h3>الأنشطة الطلابية</h3>
+<p>أفكار للفعاليات والأنشطة الجديدة.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ================= FORM ================= -->
+<section id="suggestion">
+<div class="container">
+
+<h2 style="text-align:center;">إرسال اقتراح</h2>
+
+<form onsubmit="sendSuggestion(event)">
+
+<input type="text" placeholder="الاسم (اختياري)">
+<input type="text" placeholder="الرقم الجامعي" required>
+
+<select required>
+<option value="">اختر نوع الاقتراح</option>
+<option>اقتراح أكاديمي</option>
+<option>تحسين الخدمات</option>
+<option>الأنشطة الطلابية</option>
+<option>تقنيات وأنظمة</option>
+<option>اقتراح عام</option>
+</select>
+
+<textarea placeholder="اكتب اقتراحك هنا..." required></textarea>
+
+<button type="submit">إرسال الاقتراح</button>
+
+<p class="success" id="successMsg">تم الإرسال بنجاح ✅</p>
+
+</form>
+
+</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+<div class="container">
+<h2 style="text-align:center;">عن النظام</h2>
+<p style="text-align:center;">
+تم تصميم هذا النظام لتسهيل مشاركة الطلاب لأفكارهم واقتراحاتهم.
+</p>
+</div>
+</section>
+
+<footer style="text-align:center;background:#2e7d32;color:white;padding:15px;">
+© 2026 نظام اقتراحات الطلاب
+</footer>
+
+<!-- ================= EMAILJS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+
+emailjs.init("257tZl0IzxC3Yk9H6");
+
+// تصليح التنقل
+function showSection(e,id){
+    e.preventDefault();
+
+    document.querySelectorAll('section').forEach(s=>{
+        s.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+}
+
+// إرسال EmailJS
+function sendSuggestion(e){
+    e.preventDefault();
+
+    const form = e.target;
+    const inputs = form.querySelectorAll("input, select, textarea");
+
+    emailjs.send("service_waw6c4b","template_gbgak2u",{
+        name: inputs[0].value,
+        student_id: inputs[1].value,
+        type: inputs[2].value,
+        message: inputs[3].value
+    })
+    .then(()=>{
+        document.getElementById("successMsg").style.display = "block";
+        form.reset();
+
+        setTimeout(()=>{
+            document.getElementById("successMsg").style.display = "none";
+        },3000);
+    })
+    .catch((err)=>{
+        alert("خطأ: " + err.text);
+    });
+}
+
+</script>
+
+</body>
+</html>
